@@ -20,10 +20,8 @@ RUN git init higress \
     && git fetch --depth 1 origin "${HIGRESS_REF}" \
     && git checkout --detach FETCH_HEAD \
     && git submodule update --init --recursive --depth 1 \
-    && make build-linux \
+    && TARGET_OS="${TARGETOS}" TARGET_ARCH="${TARGETARCH}" make build-linux \
       BUILD_WITH_CONTAINER=0 \
-      TARGET_OS="${TARGETOS}" \
-      TARGET_ARCH="${TARGETARCH}" \
       GOPROXY="https://proxy.golang.org,direct"
 
 FROM ${HIGRESS_BASE_REGISTRY}/base:${HIGRESS_BASE_VERSION}-${TARGETARCH}
